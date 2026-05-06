@@ -1,4 +1,14 @@
 <resources>
     <string name="app_name">Rick y Morty</string>
     <string name="splash_image_description">Main logo</string>
+    <string name="last_known_location">Last known location:</string>
+    <string name="first_seen_in">First seen in:</string>
+    <string name="network_error">Network error\npull to retry</string>
+    <string name="tab_characters">Characters</string>
+    <string name="tab_locations">Locations</string>
+    <string name="tab_episodes">Episodes</string>
+    <string name="coming_soon">Coming soon: %1$s</string>
+    <string name="title_characters">Characters</string>
+    <string name="title_locations">Locations: %1$s</string>
+    <string name="title_episodes">Episodes: %1$s</string>
 </resources>

@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="status_alive">#55CC44</color>
+    <color name="status_dead">#D63D2E</color>
+    <color name="status_unknown">#9E9E9E</color>
+    <color name="text_secondary">#9E9E9E</color>
+    <color name="blue">#29B4F5</color>
 </resources>
