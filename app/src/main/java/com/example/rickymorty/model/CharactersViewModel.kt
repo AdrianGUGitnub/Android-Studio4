@@ -1,7 +1,7 @@
 package com.example.rickymorty.model
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import android.content.Context
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import coil.ImageLoader
 import coil.request.ImageRequest
@@ -17,13 +17,13 @@ import com.example.rickymorty.data.network.RetrofitInstance
 private const val DELAY = 1000L
 
 class CharactersViewModel(
-    application: Application
-) : AndroidViewModel(application) {
+    private val applicationContext: Context
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow<CharactersState>(CharactersState.Loading)
     val uiState: StateFlow<CharactersState> = _uiState.asStateFlow()
 
-    private val imageLoader = ImageLoader(application)
+    private val imageLoader = ImageLoader(applicationContext)
 
     init {
         loadCharacters()
@@ -49,7 +49,7 @@ class CharactersViewModel(
     private suspend fun validateImages(characterBOS: List<CharacterBO>): Boolean {
         return try {
             characterBOS.all { character ->
-                val request = ImageRequest.Builder(getApplication())
+                val request = ImageRequest.Builder(applicationContext)
                     .data(character.imageUrl)
                     .allowHardware(false)
                     .build()
